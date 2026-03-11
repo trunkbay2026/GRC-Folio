@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Natosha Knight | GRC Portfolio</title>
+  <style>
+    :root {
+      --bg: #0b1220;
+      --panel: #121a2b;
+      --panel-2: #182338;
+      --text: #e8edf7;
+      --muted: #a8b4c8;
+      --accent: #76a9ff;
+      --accent-2: #8ee3c1;
+      --border: rgba(255,255,255,.08);
+      --shadow: 0 10px 30px rgba(0,0,0,.28);
+      --max: 1100px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: Inter, Arial, Helvetica, sans-serif;
+      background: linear-gradient(180deg, #0b1220 0%, #0e1626 100%);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    .wrap { width: min(var(--max), calc(100% - 32px)); margin: 0 auto; }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      backdrop-filter: blur(10px);
+      background: rgba(11,18,32,.82);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 0;
+      gap: 16px;
+    }
+
+    .brand {
+      font-weight: 700;
+      letter-spacing: .2px;
+      color: var(--text);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+      font-size: 14px;
+    }
+
+    .hero {
+      padding: 72px 0 48px;
+      border-bottom: 1px solid var(--border);
+      background:
+        radial-gradient(circle at top right, rgba(118,169,255,.18), transparent 28%),
+        radial-gradient(circle at left center, rgba(142,227,193,.14), transparent 24%);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.35fr .95fr;
+      gap: 28px;
+      align-items: center;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      padding: 6px 10px;
+      border: 1px solid var(--border);
+      background: rgba(255,255,255,.03);
+      color: var(--muted);
+      border-radius: 999px;
+      font-size: 12px;
+      margin-bottom: 16px;
+    }
+
+    h1, h2, h3 { line-height: 1.15; margin: 0 0 14px; }
+    h1 { font-size: clamp(2.2rem, 4vw, 4rem); }
+    h2 { font-size: clamp(1.6rem, 2.5vw, 2.3rem); }
+    h3 { font-size: 1.05rem; }
+
+    .sub {
+      color: var(--muted);
+      font-size: 1.05rem;
+      max-width: 720px;
+    }
+
+    .actions {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 24px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px 16px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--panel);
+      color: var(--text);
+      font-weight: 600;
+      box-shadow: var(--shadow);
+    }
+
+    .btn.primary {
+      background: linear-gradient(135deg, var(--accent), #5d7eff);
+      color: #08101d;
+      border-color: transparent;
+    }
+
+    .hero-card, .card {
+      background: linear-gradient(180deg, rgba(255,255,255,.035), rgba(255,255,255,.02));
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 22px;
+      box-shadow: var(--shadow);
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+      margin-top: 16px;
+    }
+
+    .stat {
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px;
+    }
+
+    .stat strong {
+      display: block;
+      font-size: 1.4rem;
+      margin-bottom: 4px;
+    }
+
+    section { padding: 56px 0; }
+    .section-head { margin-bottom: 22px; }
+    .section-head p { color: var(--muted); margin: 0; max-width: 760px; }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 18px;
+    }
+
+    .tag-list, .pill-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .tag, .pill {
+      font-size: 13px;
+      color: var(--text);
+      padding: 8px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: rgba(255,255,255,.03);
+    }
+
+    ul.clean {
+      margin: 12px 0 0;
+      padding-left: 18px;
+      color: var(--muted);
+    }
+
+    .project-card {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      height: 100%;
+    }
+
+    .project-meta {
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .project-links {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: auto;
+      padding-top: 8px;
+    }
+
+    .timeline {
+      display: grid;
+      gap: 14px;
+    }
+
+    .timeline-item {
+      border-left: 3px solid rgba(118,169,255,.5);
+      padding: 4px 0 4px 16px;
+      color: var(--muted);
+    }
+
+    .contact {
+      text-align: center;
+      padding-bottom: 72px;
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 14px;
+      padding: 20px 0 34px;
+    }
+
+    @media (max-width: 900px) {
+      .hero-grid, .grid-3, .grid-2 { grid-template-columns: 1fr; }
+      .nav { align-items: flex-start; flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap nav">
+      <a class="brand" href="#top">Natosha Knight | GRC Portfolio</a>
+      <nav class="nav-links">
+        <a href="#about">About</a>
+        <a href="#work">Featured Work</a>
+        <a href="#capabilities">Capabilities</a>
+        <a href="#artifacts">Artifacts</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="wrap hero-grid">
+        <div>
+          <div class="eyebrow">Governance • Risk • Compliance • Cybersecurity</div>
+          <h1>Natosha Knight</h1>
+          <p class="sub">GRC-focused cybersecurity portfolio featuring policy analysis, control gap identification, NIST CSF v2 assessments, governance documentation, and remediation-oriented recommendations.</p>
+          <div class="actions">
+            <a class="btn primary" href="#work">View Portfolio</a>
+            <a class="btn" href="mailto:natosha.knight1@gmail.com">Contact</a>
+            <a class="btn" href="https://linkedin.com/in/knight1005/" target="_blank" rel="noreferrer">LinkedIn</a>
+          </div>
+        </div>
+        <aside class="hero-card">
+          <h3>Portfolio Snapshot</h3>
+          <p class="sub" style="font-size: 0.98rem; margin: 0;">This site highlights hands-on work in cybersecurity governance and assessment, including a detailed PolyGlass gap assessment aligned to NIST CSF v2.</p>
+          <div class="stats">
+            <div class="stat">
+              <strong>6</strong>
+              <span>NIST CSF core functions covered</span>
+            </div>
+            <div class="stat">
+              <strong>106</strong>
+              <span>Controls assessed in the PGI report</span>
+            </div>
+            <div class="stat">
+              <strong>01/16/25–03/13/25</strong>
+              <span>Assessment timeline</span>
+            </div>
+            <div class="stat">
+              <strong>Risk-Informed</strong>
+              <span>Observed maturity level in the assessment</span>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section id="about">
+      <div class="wrap">
+        <div class="section-head">
+          <h2>About</h2>
+          <p>I build and document GRC work products that translate cybersecurity requirements into clear findings, control evaluations, and prioritized remediation recommendations. My portfolio focuses on governance alignment, risk assessment support, compliance documentation, and stakeholder-ready reporting.</p>
+        </div>
+        <div class="grid-2">
+          <div class="card">
+            <h3>What I Showcase</h3>
+            <ul class="clean">
+              <li>NIST CSF v2-aligned assessments and maturity analysis</li>
+              <li>Control gap identification and current-vs-target state comparison</li>
+              <li>Policy, procedure, and role-mapping for governance functions</li>
+              <li>Stakeholder-ready assessment reporting and presentation material</li>
+            </ul>
+          </div>
+          <div class="card">
+            <h3>Core Focus Areas</h3>
+            <div class="tag-list">
+              <span class="tag">NIST CSF v2</span>
+              <span class="tag">Govern</span>
+              <span class="tag">Risk Assessments</span>
+              <span class="tag">Control Mapping</span>
+              <span class="tag">Remediation Planning</span>
+              <span class="tag">Audit Readiness</span>
+              <span class="tag">Compliance Documentation</span>
+              <span class="tag">Stakeholder Reporting</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="work">
+      <div class="wrap">
+        <div class="section-head">
+          <h2>Featured Work</h2>
+          <p>The centerpiece of this portfolio is a detailed cybersecurity gap assessment for PolyGlass (PGI), performed using the NIST Cybersecurity Framework Version 2.0.</p>
+        </div>
+        <div class="grid-3">
+          <article class="card project-card">
+            <div class="project-meta">Featured Project</div>
+            <h3>PolyGlass (PGI) Cybersecurity Gap Assessment</h3>
+            <p>Conducted a comprehensive gap assessment aligned to NIST CSF v2 across the Govern, Identify, Protect, Detect, Respond, and Recover functions. The project combined documentation review, team interviews, and technical assessments to evaluate cybersecurity maturity and identify control weaknesses.</p>
+            <div class="pill-list">
+              <span class="pill">NIST CSF v2</span>
+              <span class="pill">Gap Assessment</span>
+              <span class="pill">Governance</span>
+            </div>
+          </article>
+          <article class="card project-card">
+            <div class="project-meta">Assessment Outputs</div>
+            <h3>Governance & Compliance Findings</h3>
+            <p>Produced assessment outputs focused on legal, regulatory, contractual, stakeholder, communication, and risk-management objectives. Recommendations included updates to cybersecurity compliance policies, privacy procedures, stakeholder communication, and risk management processes.</p>
+            <div class="pill-list">
+              <span class="pill">Policy Review</span>
+              <span class="pill">Compliance Analysis</span>
+              <span class="pill">Remediation</span>
+            </div>
+          </article>
+          <article class="card project-card">
+            <div class="project-meta">Presentation Materials</div>
+            <h3>Executive Summary & Presentation Deck</h3>
+            <p>Created a presentation summarizing assessment scope, methodology, target policies, roles, and key findings. Materials were structured for clear communication to technical and non-technical stakeholders.</p>
+            <div class="pill-list">
+              <span class="pill">Executive Reporting</span>
+              <span class="pill">Stakeholder Communication</span>
+              <span class="pill">Portfolio Artifact</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="capabilities">
+      <div class="wrap">
+        <div class="section-head">
+          <h2>Capabilities</h2>
+          <p>Representative capabilities demonstrated in the uploaded portfolio artifacts.</p>
+        </div>
+        <div class="grid-2">
+          <div class="card">
+            <h3>Assessment Methodology</h3>
+            <ul class="clean">
+              <li>Define scope and objectives</li>
+              <li>Collect evidence through documentation review</li>
+              <li>Incorporate stakeholder and team interviews</li>
+              <li>Compare current state to desired state</li>
+              <li>Prioritize recommendations based on risk and resources</li>
+            </ul>
+          </div>
+          <div class="card">
+            <h3>GRC Deliverables</h3>
+            <ul class="clean">
+              <li>Detailed assessment reports</li>
+              <li>Current profile vs. target profile mapping</li>
+              <li>Control weakness documentation</li>
+              <li>Policy and procedure recommendations</li>
+              <li>Roles and responsibilities alignment</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="artifacts">
+      <div class="wrap">
+        <div class="section-head">
+          <h2>Portfolio Artifacts</h2>
+          <p>Use these links to open the supporting portfolio materials included with this site.</p>
+        </div>
+        <div class="grid-3">
+          <article class="card project-card">
+            <h3>Detailed Gap Assessment Report</h3>
+            <p>Primary report covering assessment information, executive summary, methodology, scope, assessment summary, detailed results, maturity observations, and target-state recommendations.</p>
+            <div class="project-links">
+              <a class="btn" href="/mnt/data/Knight_Natosha_PGI_ Gap_Assessment.docx" target="_blank">Open Report</a>
+            </div>
+          </article>
+          <article class="card project-card">
+            <h3>Presentation Deck</h3>
+            <p>Slide deck summarizing the PolyGlass cybersecurity gap assessment, including framework overview, assessment summary, and target policy / target role examples.</p>
+            <div class="project-links">
+              <a class="btn" href="/mnt/data/InforSec GRC Analyst Presentation .pdf" target="_blank">Open Slides</a>
+            </div>
+          </article>
+          <article class="card project-card">
+            <h3>Course Portfolio Document</h3>
+            <p>Additional portfolio material supporting the assessment work and broader GRC coursework.</p>
+            <div class="project-links">
+              <a class="btn" href="/mnt/data/usf-course-report-portfolio.docx" target="_blank">Open Portfolio Doc</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="wrap">
+        <div class="section-head">
+          <h2>Project Highlights</h2>
+          <p>Selected details from the featured assessment.</p>
+        </div>
+        <div class="timeline">
+          <div class="card timeline-item"><strong>Assessment Window:</strong> January 16, 2025 through March 13, 2025.</div>
+          <div class="card timeline-item"><strong>Framework:</strong> NIST Cybersecurity Framework Version 2.0 across Govern, Identify, Protect, Detect, Respond, and Recover.</div>
+          <div class="card timeline-item"><strong>Methods Used:</strong> Documentation review, team interviews, and technical assessments.</div>
+          <div class="card timeline-item"><strong>Notable Outcome:</strong> The report describes the organization as operating at a risk-informed maturity level with opportunities to improve anomaly detection, supply chain risk management, and broader resilience.</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="contact">
+      <div class="wrap">
+        <div class="section-head">
+          <h2>Contact</h2>
+          <p>Interested in GRC, cybersecurity governance, or portfolio collaboration?</p>
+        </div>
+        <div class="actions" style="justify-content:center;">
+          <a class="btn primary" href="mailto:natosha.knight1@gmail.com">Email Natosha</a>
+          <a class="btn" href="https://linkedin.com/in/knight1005/" target="_blank" rel="noreferrer">View LinkedIn</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">Portfolio site prepared as a viewer-friendly showcase of uploaded GRC work products.</div>
+  </footer>
+</body>
+</html>
